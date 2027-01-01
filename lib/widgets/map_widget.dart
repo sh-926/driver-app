@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:vector_map_tiles/vector_map_tiles.dart';
 
 class MapWidget extends StatelessWidget {
   final LatLng? driver;
@@ -47,9 +46,7 @@ class MapWidget extends StatelessWidget {
         ),
       ),
       children: [
-        VectorTileLayer(
-          styleUrl: 'https://hotdbuy.ir/tiles/styles/basic-preview/style.json',
-        ),
+        const ColoredBox(color: Color(0xFFE0E0E0)),
         if (routePoints.isNotEmpty)
           PolylineLayer(
             polylines: [
@@ -65,19 +62,22 @@ class MapWidget extends StatelessWidget {
             if (pickup != null)
               Marker(
                 point: pickup!,
-                width: 40, height: 40,
+                width: 40,
+                height: 40,
                 child: const Icon(Icons.store, color: Colors.blue, size: 36),
               ),
             if (dropoff != null)
               Marker(
                 point: dropoff!,
-                width: 40, height: 40,
+                width: 40,
+                height: 40,
                 child: const Icon(Icons.location_on, color: Colors.red, size: 40),
               ),
             if (driver != null)
               Marker(
                 point: driver!,
-                width: 40, height: 40,
+                width: 40,
+                height: 40,
                 child: const Icon(Icons.delivery_dining, color: Colors.green, size: 40),
               ),
           ],
