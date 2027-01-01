@@ -18,15 +18,13 @@ jobs:
           channel: 'stable'
 
       - name: Install dependencies
-        working-directory: ./driver_app
         run: flutter pub get
 
       - name: Build APK
-        working-directory: ./driver_app
         run: flutter build apk --debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: driver-app-apk
-          path: driver_app/build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
